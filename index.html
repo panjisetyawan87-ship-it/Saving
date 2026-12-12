@@ -611,9 +611,6 @@ body::after{content:"";position:fixed;inset:0;z-index:-2;pointer-events:none;bac
  .chips span{font-size:12px;padding:6px 10px}
  .cta{min-height:48px}
  .cb{width:100%}
- /* Animasi berat dimatikan di HP */
- #app.dr-in{animation:none!important}
- #door{display:none!important}
 }
 @media(max-width:800px){
  /* Safari iOS: efek 3D/blur berat bisa membuat hit-test sentuhan meleset */
@@ -622,6 +619,11 @@ body::after{content:"";position:fixed;inset:0;z-index:-2;pointer-events:none;bac
  .card,#top,#bn,.jp-head .dts,.bdg,.chips span,.cta.gl{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
  .card{background:var(--c)!important}
  .cb a,.mut a{color:var(--a);font-weight:600}
+}
+@media(max-width:800px){
+ #door{height:100dvh}
+ #door .cap{letter-spacing:.22em;font-size:12px}
+ #door .cap .kjc{letter-spacing:.2em}
 }
 @media print{#sdbk{display:none!important}}
 </style>
@@ -1311,10 +1313,6 @@ window.applyMascot=function(){const m=$('#mascot');if(!m)return;const d=D(),md=d
    try{document.querySelectorAll('#bn button').forEach(b=>b.classList.toggle('on',b.dataset.p===cur))}catch(e){}
    return r;
   };
- }
- if(typeof doorIntro==='function'){
-  const _d=doorIntro;
-  doorIntro=function(){if(innerWidth<=800)return;return _d.apply(this,arguments)};
  }
 })();
 </script>
