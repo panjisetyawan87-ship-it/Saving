@@ -620,6 +620,11 @@ body::after{content:"";position:fixed;inset:0;z-index:-2;pointer-events:none;bac
  .card{background:var(--c)!important}
  .cb a,.mut a{color:var(--a);font-weight:600}
 }
+/* Menu samping: profil di atas, brand di bawah */
+#app #side .me{order:-1;margin:0 0 10px;cursor:pointer;transition:transform .2s,box-shadow .2s}
+#app #side .me:active{transform:scale(.98)}
+#app #side .brand{order:99;margin-top:auto;margin-bottom:0;border-bottom:0!important;border-top:1px solid #e5c07033;padding:14px 8px 6px!important}
+#app #side .me *{pointer-events:none}
 @media(max-width:800px){
  #door{height:100dvh}
  #door .cap{letter-spacing:.22em;font-size:12px}
@@ -1306,6 +1311,8 @@ window.applyMascot=function(){const m=$('#mascot');if(!m)return;const d=D(),md=d
   b.addEventListener('click',()=>side.classList.remove('o'));
   side.insertAdjacentElement('afterend',b);
  }
+ const sd=document.getElementById('side');
+ if(sd)sd.addEventListener('click',e=>{if(e.target.closest('.me')){go('profile');if(innerWidth<=800)sd.classList.remove('o')}});
  if(typeof go==='function'){
   const _go=go;
   go=function(){
