@@ -514,6 +514,16 @@ body::after{content:"";position:fixed;inset:0;z-index:-2;pointer-events:none;bac
 .jp-head.photo>div:last-child{position:absolute!important;left:22px;bottom:18px;z-index:3;max-width:calc(100% - 44px)}
 .jp-head.photo .pts{z-index:3}
 .jp-head.photo .dts{z-index:4}
+/* ---- Hero dashboard: foto utuh 16:9 + kartu saldo sejajar ---- */
+.hero-grid{display:grid;grid-template-columns:minmax(0,1.75fr) minmax(300px,1fr);gap:14px;align-items:stretch;margin-bottom:14px}
+.hero-grid .jp-head{margin:0;align-self:start;width:100%}
+.hero-side{display:flex;flex-direction:column;gap:12px;min-width:0}
+.hero-side .jp-total{margin:0;flex:1 1 auto;display:flex;flex-direction:column;justify-content:center}
+.hero-side .jp-two{margin:0}
+.hero-side .jp-total{font-size:clamp(14px,1.1vw,18px);padding:22px 26px}
+.hero-side .jp-total .bn{font-size:clamp(34px,3.2vw,58px);margin:6px 0}
+.hero-side .jp-total small{font-size:clamp(12px,.9vw,15px)}
+@media(max-width:1180px){.hero-grid{grid-template-columns:1fr}.hero-side .jp-total{flex:none}}
 /* ---- Pintu intro ---- */
 /* ---- Pintu: tanpa gambar, cahaya emas ala pintu Genshin ---- */
 :root{--door-img:none}
@@ -1187,7 +1197,7 @@ function doorIntro(){
 </script>
 
 <script>
-(function(){const _jb=jpBanner;jpBanner=function(){_jb.apply(this,arguments);const h=document.querySelector('#pg .jp-head');if(h)h.classList.toggle('photo',cur=='dash')}})();
+(function(){const _jb=jpBanner;jpBanner=function(){_jb.apply(this,arguments);const h=document.querySelector('#pg .jp-head');if(h)h.classList.toggle('photo',cur=='dash');if(cur=='dash'){const pg=$('#pg'),t=pg.querySelector('.jp-total');if(h&&t&&!pg.querySelector('.hero-grid')){const two=[...pg.children].filter(e=>e.classList.contains('jp-two')).slice(0,2);const w=document.createElement('div');w.className='hero-grid';const s=document.createElement('div');s.className='hero-side';pg.insertBefore(w,h);w.append(h,s);s.append(t,...two)}}}})();
 window.applyMascot=function(){const m=$('#mascot');if(!m)return;const d=D(),md=d.mascotMode||(d.mascot===false?'off':'on');m.style.display=md=='off'?'none':'block';m.classList.toggle('dim',md=='dim')};
 /* Latar 貯金: matahari merah, kanji outline, ombak seigaiha, kelopak sakura */
 (function(){
