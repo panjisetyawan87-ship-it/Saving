@@ -524,6 +524,16 @@ body::after{content:"";position:fixed;inset:0;z-index:-2;pointer-events:none;bac
 .hero-side .jp-total .bn{font-size:clamp(34px,3.2vw,58px);margin:6px 0}
 .hero-side .jp-total small{font-size:clamp(12px,.9vw,15px)}
 @media(max-width:1180px){.hero-grid{grid-template-columns:1fr}.hero-side .jp-total{flex:none}}
+/* ---- Perbaikan HP: wadah toast tidak boleh menutupi layar ---- */
+#toast{pointer-events:none}
+#toast div{pointer-events:auto}
+@media(max-width:800px){
+ #toast{top:auto!important;bottom:84px!important;left:12px;right:12px}
+ #bgx .pt{display:none}
+ .hero-grid{gap:12px}
+ .jp-head.photo>div:last-child{left:16px;bottom:14px}
+ .jp-head h1{font-size:19px}
+}
 /* ---- Pintu intro ---- */
 /* ---- Pintu: tanpa gambar, cahaya emas ala pintu Genshin ---- */
 :root{--door-img:none}
@@ -542,6 +552,70 @@ body::after{content:"";position:fixed;inset:0;z-index:-2;pointer-events:none;bac
 
 #door .cap .kjc{display:block;font:800 clamp(34px,7vh,54px)/1 'Shippori Mincho',serif;letter-spacing:.3em;margin:0 0 14px;padding-left:.3em;text-transform:none;
  background:linear-gradient(180deg,#fff7d6,#e5c070 60%,#b8892e);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 4px 18px #7c3aedcc)}
+</style>
+
+<style id="mobile-fix">
+/* ===== PERBAIKAN HP: sentuhan + layout ===== */
+/* 1. Layer dekoratif tidak boleh menangkap sentuhan */
+#scene,#scene *,#bgx,#bgx *,.jp-head .phs,.jp-head .phs *,.jp-head .pts,.jp-head .pts *,.hero2::after,#mascot .sp{pointer-events:none!important}
+.jp-head .dts,.jp-head .dts *{pointer-events:auto!important}
+/* pintu intro: setelah selesai benar-benar tidak menghalangi layar */
+@keyframes dOut{to{opacity:0;transform:scale(1.7);visibility:hidden;pointer-events:none}}
+/* 2. Elemen yang bisa diklik dikenali iOS/Android, tanpa jeda tap */
+[onclick],button,a,label,select,.btn,.cd{cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:rgba(124,58,237,.18)}
+/* 3. Perangkat sentuh: matikan efek hover yang bikin tap pertama "hilang" */
+@media (hover:none){
+ .card:hover,.btn:hover,#side a:hover,.cd:hover{transform:none!important}
+ tr:hover td{background:none!important}
+}
+#sdbk{display:none}
+
+@media(max-width:800px){
+ html,body{overflow-x:hidden;-webkit-text-size-adjust:100%}
+ #app{min-height:100dvh}
+ /* Atas */
+ #top{margin:8px 10px 0;top:calc(8px + env(safe-area-inset-top,0px));padding:8px 10px;border-radius:18px}
+ #top .btn{min-width:44px;min-height:44px;padding:0 12px}
+ #top input{min-height:44px}
+ #top .av{width:40px;height:40px}
+ #pg{padding:10px 12px calc(96px + env(safe-area-inset-bottom,0px))}
+ .btn{min-height:44px}.btn.sm{min-height:38px}
+ h2{font-size:20px}
+ /* Menu samping jadi laci dengan latar gelap yang bisa disentuh untuk menutup */
+ #side{z-index:26}
+ #side.o{box-shadow:0 30px 60px -28px #000}
+ #side.o~#sdbk{display:block;position:fixed;inset:0;z-index:25;background:rgba(5,3,20,.55);backdrop-filter:blur(2px)}
+ #side a{min-height:46px}
+ /* Menu bawah */
+ #bn{z-index:15;grid-template-columns:repeat(4,1fr);box-shadow:0 -8px 24px -12px #0004;backdrop-filter:blur(14px);background:color-mix(in srgb,var(--c) 92%,transparent)}
+ #bn button{min-height:52px;font-size:12px;font-weight:600;border-top:3px solid transparent;touch-action:manipulation}
+ #bn button.on{border-top-color:var(--a);color:var(--a)}
+ /* Kartu & grid */
+ .g4{grid-template-columns:repeat(auto-fit,minmax(min(150px,100%),1fr))}
+ .g2,.g3{grid-template-columns:1fr}
+ .card.st{padding:14px}
+ .st .big{font-size:20px;margin-top:10px}
+ .st .sub{font-size:11px}
+ .st .lb{font-size:12px}
+ .eq>div{flex:1 1 100%}
+ .eq i{flex:0 0 100%;text-align:center;line-height:1}
+ .row.sp{gap:8px}
+ .hero2 .bn{font-size:clamp(24px,8vw,34px)}
+ .bg-don{margin:0 auto}
+ /* Jendela popup jadi bottom-sheet */
+ #md{padding:0;place-items:end stretch}
+ #md>div{width:100%;max-height:92dvh;border-radius:22px 22px 0 0;padding:18px 16px calc(18px + env(safe-area-inset-bottom,0px));animation:sheet .28s cubic-bezier(.2,.8,.2,1)}
+ @keyframes sheet{from{transform:translateY(40px);opacity:0}}
+ /* Halaman pembuka */
+ .kjh{margin:12px 0 0;gap:12px}.kjh .kj{font-size:52px}
+ .chips span{font-size:12px;padding:6px 10px}
+ .cta{min-height:48px}
+ .cb{width:100%}
+ /* Animasi berat dimatikan di HP */
+ #app.dr-in{animation:none!important}
+ #door{display:none!important}
+}
+@media print{#sdbk{display:none!important}}
 </style>
 </head>
 <body>
@@ -1198,6 +1272,7 @@ function doorIntro(){
 
 <script>
 (function(){const _jb=jpBanner;jpBanner=function(){_jb.apply(this,arguments);const h=document.querySelector('#pg .jp-head');if(h)h.classList.toggle('photo',cur=='dash');if(cur=='dash'){const pg=$('#pg'),t=pg.querySelector('.jp-total');if(h&&t&&!pg.querySelector('.hero-grid')){const two=[...pg.children].filter(e=>e.classList.contains('jp-two')).slice(0,2);const w=document.createElement('div');w.className='hero-grid';const s=document.createElement('div');s.className='hero-side';pg.insertBefore(w,h);w.append(h,s);s.append(t,...two)}}}})();
+(function(){const g=document.getElementById('gs');if(g&&innerWidth<=800)g.placeholder='Cari transaksi...'})();
 window.applyMascot=function(){const m=$('#mascot');if(!m)return;const d=D(),md=d.mascotMode||(d.mascot===false?'off':'on');m.style.display=md=='off'?'none':'block';m.classList.toggle('dim',md=='dim')};
 /* Latar 貯金: matahari merah, kanji outline, ombak seigaiha, kelopak sakura */
 (function(){
@@ -1209,6 +1284,30 @@ window.applyMascot=function(){const m=$('#mascot');if(!m)return;const d=D(),md=d
   h+='<i class="pt" style="left:'+l+'%;animation-duration:'+du+'s;animation-delay:'+dl+'s;transform:scale('+sc+')"></i>';
  }
  d.innerHTML=h;document.body.prepend(d);
+})();
+</script>
+
+<script>
+/* Perbaikan HP: latar gelap laci menu, sinkron menu bawah, lewati intro pintu */
+(function(){
+ const side=document.getElementById('side');
+ if(side&&!document.getElementById('sdbk')){
+  const b=document.createElement('div');b.id='sdbk';
+  b.addEventListener('click',()=>side.classList.remove('o'));
+  side.insertAdjacentElement('afterend',b);
+ }
+ if(typeof go==='function'){
+  const _go=go;
+  go=function(){
+   const r=_go.apply(this,arguments);
+   try{document.querySelectorAll('#bn button').forEach(b=>b.classList.toggle('on',b.dataset.p===cur))}catch(e){}
+   return r;
+  };
+ }
+ if(typeof doorIntro==='function'){
+  const _d=doorIntro;
+  doorIntro=function(){if(innerWidth<=800)return;return _d.apply(this,arguments)};
+ }
 })();
 </script>
 </body>
