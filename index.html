@@ -615,6 +615,14 @@ body::after{content:"";position:fixed;inset:0;z-index:-2;pointer-events:none;bac
  #app.dr-in{animation:none!important}
  #door{display:none!important}
 }
+@media(max-width:800px){
+ /* Safari iOS: efek 3D/blur berat bisa membuat hit-test sentuhan meleset */
+ #scene{perspective:none!important}
+ #scene .stage{transform-style:flat!important}
+ .card,#top,#bn,.jp-head .dts,.bdg,.chips span,.cta.gl{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+ .card{background:var(--c)!important}
+ .cb a,.mut a{color:var(--a);font-weight:600}
+}
 @media print{#sdbk{display:none!important}}
 </style>
 </head>
